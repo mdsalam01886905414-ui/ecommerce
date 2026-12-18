@@ -369,7 +369,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;b
   .two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
   .two-col .sticky{position:sticky;top:96px}
   .shop-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
-  .shop-side{position:sticky;top:96px}
+  .shop-side{display:block;position:sticky;top:96px}
+  #mobile-chips{display:none}
   .hero-in{grid-template-columns:1.15fr .85fr;align-items:center}
 }
 @media (min-width:1100px){.grid-products{grid-template-columns:repeat(5,1fr)}}
@@ -380,16 +381,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;b
 /* ================= Daraz-inspired upgrade layer ================= */
 :root{--shadow-xl:0 20px 40px -20px rgba(15,23,42,.35);--danger:#E11D48;--danger-soft:#FFE4E6;--brand-d:#3730A3;--brand-softer:#EEF0FF}
 
-/* Dense Daraz-style product grid */
-.grid-products{grid-template-columns:repeat(3,1fr);gap:8px}
+/* Dense product grid — 2 columns on phones, wider on bigger screens */
+.grid-products{grid-template-columns:repeat(2,1fr);gap:10px}
 .grid-products .pcard{border-radius:12px}
-.grid-products .pcard h3{font-size:.78rem;padding:8px 8px 0;min-height:2.8em}
-.grid-products .price{font-size:.92rem;padding:4px 8px 0}
-.grid-products .pmeta{padding:4px 8px 0;font-size:.7rem}
-.grid-products .add-cart{margin:8px 8px 0;width:calc(100% - 16px);min-height:36px;font-size:.8rem}
+.grid-products .pcard h3{font-size:.82rem;padding:8px 10px 0;min-height:2.8em}
+.grid-products .price{font-size:.95rem;padding:4px 10px 0}
+.grid-products .pmeta{padding:4px 10px 0;font-size:.72rem}
+.grid-products .add-cart{margin:8px 10px 0;width:calc(100% - 20px);min-height:38px;font-size:.82rem;padding:0 10px}
 .grid-products .wish{width:32px;height:32px;border-radius:10px}
-@media(min-width:640px){.grid-products{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:960px){.grid-products{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:640px){.grid-products{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(min-width:900px){.grid-products{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media(min-width:1100px){.grid-products{grid-template-columns:repeat(5,1fr)}}
 
 /* Wishlist button hidden until hover on desktop (like Daraz) */
 @media(hover:hover){.wish{opacity:0;transform:translateY(-2px)}.pcard:hover .wish{opacity:1}}
@@ -399,20 +401,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;b
 .cat-ic{width:100%;height:96px;border-radius:14px;overflow:hidden;background:var(--surface-2);position:relative}
 .cat-ic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .cat-card:hover .cat-ic img{transform:scale(1.08)}
-.cat-ic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.55))}
-.cat-ic svg{display:none}
+.cat-ic:has(img)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.55))}
+.cat-ic:has(img) svg{display:none}
 .cat-card b{position:relative;z-index:1;font-size:.88rem}
 .cat-card span{display:none}
 
-/* Flash-sale strip */
-.flash{margin-top:22px;border-radius:20px;padding:18px;background:linear-gradient(120deg,#7C2D12,#B45309);color:#fff;position:relative;overflow:hidden}
-.flash::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(253,186,116,.55),transparent 65%)}
-.flash h2{font-size:1.35rem;position:relative;z-index:1;display:flex;align-items:center;gap:10px}
-.flash h2 .hl{color:#FDE68A}
-.flash p{color:#FED7AA;margin-top:6px;position:relative;z-index:1;font-size:.92rem}
-.flash .btn{position:relative;z-index:1;margin-top:14px}
-.flash .count{display:inline-flex;gap:6px;margin-left:auto}
-.flash .count b{background:#fff;color:#B45309;border-radius:8px;padding:3px 8px;font-family:var(--font-en);font-size:.9rem}
+/* Flash-sale strip (আলাদা ক্লাস — সেশন টোস্ট .flash এর সাথে গুলিয়ে যাওয়া বন্ধ) */
+.flash-sale{margin-top:22px;border-radius:20px;padding:18px;background:linear-gradient(120deg,#7C2D12,#B45309);color:#fff;position:relative;overflow:hidden}
+.flash-sale::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(253,186,116,.55),transparent 65%)}
+.flash-sale h2{font-size:1.35rem;position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flash-sale h2 .hl{color:#FDE68A}
+.flash-sale p{color:#FED7AA;margin-top:6px;position:relative;z-index:1;font-size:.92rem}
+.flash-sale .btn{position:relative;z-index:1;margin-top:14px}
+.flash-sale .count{display:inline-flex;gap:6px;margin-left:auto}
+.flash-sale .count b{background:#fff;color:#B45309;border-radius:8px;padding:3px 8px;font-family:var(--font-en);font-size:.9rem}
 
 /* Product card price emphasis (Daraz look) */
 .pcard .price{color:var(--danger);font-weight:800}

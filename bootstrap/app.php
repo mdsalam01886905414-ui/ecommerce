@@ -1,5 +1,9 @@
 <?php
 
+// bn() / bn_num() হেল্পার সবসময় লোড হওয়া নিশ্চিত করি
+// (composer অটোলোড পুরনো থাকলেও)
+require_once __DIR__.'/../app/helpers.php';
+
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

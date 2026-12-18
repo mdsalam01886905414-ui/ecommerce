@@ -46,7 +46,7 @@
         <a class="cat-card" href="{{ route('shop', ['category' => $c->slug]) }}">
             <span class="cat-ic">
                 @if(!empty($catImages[$c->slug]))
-                    <img src="{{ asset('images/categories/'.$catImages[$c->slug].'.jpg') }}" alt="{{ $c->name }}" loading="lazy">
+                    <img src="{{ asset('images/categories/'.$catImages[$c->slug].'.jpg') }}" alt="{{ $c->name }}" loading="lazy" onerror="this.remove()">
                 @else
                     <x-icon name="{{ $catIcons[$c->slug] ?? 'grid' }}" :size="26" />
                 @endif
@@ -66,7 +66,7 @@
 </div>
 
 {{-- ফ্ল্যাশ সেল (কাউন্টডাউনসহ) --}}
-<section class="flash reveal reveal-2">
+<section class="flash-sale reveal reveal-2">
     <h2>ফ্ল্যাশ সেল <span class="hl">আজকের ডিল</span>
         <span class="count" id="flash-count"><b id="fc-h">০০</b><b id="fc-m">০০</b><b id="fc-s">০০</b></span>
     </h2>

@@ -23,7 +23,7 @@
 
         <div>
             {{-- মোবাইল ক্যাটাগরি চিপ --}}
-            <nav class="chips" aria-label="ক্যাটাগরি" style="display:none" id="mobile-chips">
+            <nav class="chips" aria-label="ক্যাটাগরি" id="mobile-chips">
                 <a class="chip {{ $slug ? '' : 'on' }}" href="{{ route('shop', array_filter(['q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">সব</a>
                 @foreach($categories as $c)
                     <a class="chip {{ $slug === $c->slug ? 'on' : '' }}" href="{{ route('shop', array_filter(['category' => $c->slug, 'q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">{{ $c->name }}</a>
