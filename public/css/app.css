@@ -376,3 +376,87 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;b
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* ================= Daraz-inspired upgrade layer ================= */
+:root{--shadow-xl:0 20px 40px -20px rgba(15,23,42,.35);--danger:#E11D48;--danger-soft:#FFE4E6;--brand-d:#3730A3;--brand-softer:#EEF0FF}
+
+/* Dense Daraz-style product grid */
+.grid-products{grid-template-columns:repeat(3,1fr);gap:8px}
+.grid-products .pcard{border-radius:12px}
+.grid-products .pcard h3{font-size:.78rem;padding:8px 8px 0;min-height:2.8em}
+.grid-products .price{font-size:.92rem;padding:4px 8px 0}
+.grid-products .pmeta{padding:4px 8px 0;font-size:.7rem}
+.grid-products .add-cart{margin:8px 8px 0;width:calc(100% - 16px);min-height:36px;font-size:.8rem}
+.grid-products .wish{width:32px;height:32px;border-radius:10px}
+@media(min-width:640px){.grid-products{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:960px){.grid-products{grid-template-columns:repeat(5,1fr)}}
+
+/* Wishlist button hidden until hover on desktop (like Daraz) */
+@media(hover:hover){.wish{opacity:0;transform:translateY(-2px)}.pcard:hover .wish{opacity:1}}
+
+/* Category tiles with real photos */
+.cat-card{padding:12px 10px;gap:8px}
+.cat-ic{width:100%;height:96px;border-radius:14px;overflow:hidden;background:var(--surface-2);position:relative}
+.cat-ic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.cat-card:hover .cat-ic img{transform:scale(1.08)}
+.cat-ic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.55))}
+.cat-ic svg{display:none}
+.cat-card b{position:relative;z-index:1;font-size:.88rem}
+.cat-card span{display:none}
+
+/* Flash-sale strip */
+.flash{margin-top:22px;border-radius:20px;padding:18px;background:linear-gradient(120deg,#7C2D12,#B45309);color:#fff;position:relative;overflow:hidden}
+.flash::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(253,186,116,.55),transparent 65%)}
+.flash h2{font-size:1.35rem;position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.flash h2 .hl{color:#FDE68A}
+.flash p{color:#FED7AA;margin-top:6px;position:relative;z-index:1;font-size:.92rem}
+.flash .btn{position:relative;z-index:1;margin-top:14px}
+.flash .count{display:inline-flex;gap:6px;margin-left:auto}
+.flash .count b{background:#fff;color:#B45309;border-radius:8px;padding:3px 8px;font-family:var(--font-en);font-size:.9rem}
+
+/* Product card price emphasis (Daraz look) */
+.pcard .price{color:var(--danger);font-weight:800}
+.pcard .price s{color:var(--faint);font-weight:500}
+.pcard .tag{background:#E11D48;box-shadow:0 4px 10px -4px rgba(225,29,72,.7)}
+.pcard .tag.out{background:rgba(15,23,42,.85)}
+
+/* Section header Daraz style */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:30px}
+.sec-head h2{font-size:1.2rem;position:relative;padding-left:12px}
+.sec-head h2::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;border-radius:4px;background:var(--brand-grad)}
+.sec-head a{color:var(--brand);font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:4px;flex:none}
+
+/* Sticky category bar above shop grid (desktop) */
+.shop-side .cat-list{display:grid;gap:4px}
+.shop-side .cat-list a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:.9rem;font-weight:500;color:var(--ink-2);transition:background .15s,color .15s}
+.shop-side .cat-list a:hover{background:var(--brand-soft);color:var(--brand)}
+.shop-side .cat-list a.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.shop-side .cat-list img{width:30px;height:30px;border-radius:8px;object-fit:cover;flex:none}
+
+/* Nav active pill on desktop */
+.nav-links a.on{position:relative}
+.nav-links a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:3px;background:var(--accent)}
+
+/* Buttons: Daraz-ish chunky */
+.btn{border-radius:12px;font-weight:700;letter-spacing:.01em}
+.btn-sm{min-height:40px}
+.btn-primary{box-shadow:0 8px 18px -8px rgba(79,70,229,.7)}
+.btn-accent{background:linear-gradient(135deg,#F59E0B,#F97316);border-color:transparent;box-shadow:0 8px 18px -8px rgba(249,115,22,.7)}
+.btn-accent:hover{background:linear-gradient(135deg,#FBBF24,#FB923C)}
+
+/* Header search like Daraz: rounded full, white */
+.search{border-radius:999px;background:var(--surface-2);border:1.5px solid transparent;transition:border-color .15s,background .15s}
+.search:focus-within{border-color:var(--brand);background:var(--surface)}
+
+/* Tabbar labels bold like Daraz */
+.tabbar a{font-size:.72rem;font-weight:600}
+.tabbar a.on{color:var(--danger)}
+.tabbar a.on svg{color:var(--danger)}
+
+/* Detail page gallery badge */
+.detail .tag{top:12px;left:12px}
+
+/* Promo banner hover */
+.promo .btn-accent:hover{transform:translateY(-1px)}
+
+/* Toast (already exists) */

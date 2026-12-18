@@ -35,7 +35,13 @@ class Product extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image ? asset('storage/'.$this->image) : null;
+        if (! $this->image) {
+            return null;
+        }
+        // public/images/... ফাইল সরাসরি সার্ভ করি, নইলে storage/ সিম্বলিক লিংকের কনভেনশন মেনে চলি
+        return str_starts_with($this->image, 'images/')
+            ? asset($this->image)
+            : asset('storage/'.$this->image);
     }
 
     /** লগইন ইউজারের উইশলিস্টের product id গুলো (প্রতি রিকোয়েস্টে একবার কোয়েরি) */

@@ -10,10 +10,13 @@
         {{-- ডেস্কটপ সাইডবার --}}
         <aside class="card shop-side" style="padding:14px">
             <h2 style="font-size:.95rem;margin-bottom:10px">ক্যাটাগরি</h2>
-            <nav class="chips" style="flex-direction:column;align-items:stretch;overflow:visible;padding:0" aria-label="ক্যাটাগরি">
-                <a class="chip {{ $slug ? '' : 'on' }}" style="justify-content:flex-start" href="{{ route('shop', array_filter(['q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">সব পণ্য</a>
+            <nav class="cat-list" aria-label="ক্যাটাগরি">
+                <a class="{{ $slug ? '' : 'on' }}" href="{{ route('shop', array_filter(['q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">সব পণ্য</a>
                 @foreach($categories as $c)
-                    <a class="chip {{ $slug === $c->slug ? 'on' : '' }}" style="justify-content:flex-start" href="{{ route('shop', array_filter(['category' => $c->slug, 'q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">{{ $c->name }}</a>
+                    <a class="{{ $slug === $c->slug ? 'on' : '' }}" href="{{ route('shop', array_filter(['category' => $c->slug, 'q' => $q, 'sort' => $sort !== 'new' ? $sort : null])) }}">
+                        <img src="{{ asset('images/categories/'.$c->slug.'.jpg') }}" alt="" loading="lazy" onerror="this.remove()">
+                        {{ $c->name }}
+                    </a>
                 @endforeach
             </nav>
         </aside>
