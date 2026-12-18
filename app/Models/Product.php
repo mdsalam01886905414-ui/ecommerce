@@ -35,7 +35,31 @@ class Product extends Model
 
     public function imageUrl(): ?string
     {
-        return $this->image ? asset('storage/'.$this->image) : null;
+        if (! $this->image) {
+            return null;
+        }
+        // public/images/... ফাইল সরাসরি সার্ভ করি, নইলে storage/ সিম্বলিক লিংকের কনভেনশন মেনে চলি
+        return str_starts_with($this->image, 'images/')
+            ? asset($this->image)
+            : asset('storage/'.$this->image);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(\App\Models\Review::class)->latest();
+    }
+
+    /** গড় রেটিং — রিভিউ না থাকলে null (ভিউতে "নতুন" দেখাবে) */
+    public function avgRating(): ?float
+    {
+        $avg = $this->reviews()->avg('rating');
+
+        return $avg === null ? null : round((float) $avg, 1);
+    }
+
+    public function ratingCount(): int
+    {
+        return $this->reviews()->count();
     }
 
     /** লগইন ইউজারের উইশলিস্টের product id গুলো (প্রতি রিকোয়েস্টে একবার কোয়েরি) */

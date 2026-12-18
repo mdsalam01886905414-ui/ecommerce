@@ -2,9 +2,10 @@
 @section('title', 'আমার অর্ডার – '.config('shop.name'))
 @section('content')
 <div class="page">
-    <h1 class="page-head">আমার অর্ডার</h1>
+    <div class="page-head"><h1>আমার অর্ডার</h1></div>
     @if($orders->isEmpty())
         <div class="empty card">
+            <div class="empty-ic"><x-icon name="package" :size="34" /></div>
             <h2>এখনো কোনো অর্ডার নেই</h2>
             <p>প্রথম অর্ডার করলে এখানে অবস্থা দেখতে পারবেন।</p>
             <a class="btn btn-primary" href="{{ route('shop') }}">কেনাকাটা শুরু করুন</a>
@@ -14,7 +15,7 @@
         @foreach($orders as $o)
             <a class="order-row" href="{{ route('orders.show', $o) }}">
                 <div>
-                    <strong>{{ $o->number }}</strong>
+                    <strong class="en">{{ $o->number }}</strong>
                     <div class="muted">{{ $o->created_at->format('d/m/Y') }} · {{ $o->items_count }}টি পণ্য</div>
                 </div>
                 <div class="right">

@@ -1,4 +1,4 @@
-# ইউজার প্যানেল – ইন্সটল গাইড
+# Shopora – ইন্সটল গাইড
 
 1. এই zip-এর ফাইলগুলো আপনার Laravel প্রজেক্টের রুটে কপি করুন (একই ফোল্ডার স্ট্রাকচার, "Replace" দিন)।
    বদলানো পুরোনো ফাইল মাত্র ৩টি: `routes/web.php`, `app/Models/User.php`, `database/seeders/DatabaseSeeder.php`।
@@ -11,7 +11,7 @@
    (পুরোনো ডাটাবেস ফাঁকা হলে `php artisan migrate --seed` দিলে টেস্ট ইউজারসহ সবই হবে: test@example.com / password)
 3. `.env` এ চাইলে যোগ করুন:
    ```
-   SHOP_NAME=বাজারঘর
+   SHOP_NAME=Shopora
    SHOP_BKASH=01XXXXXXXXX
    SHOP_NAGAD=01XXXXXXXXX
    ```

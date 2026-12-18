@@ -1,12 +1,25 @@
 @extends('layouts.app')
-@section('title', 'আমার একাউন্ট – '.config('shop.name'))
+@section('title', 'প্রোফাইল সেটিংস – '.config('shop.name'))
 @section('content')
 <div class="page stack">
-    <h1 class="page-head">আমার একাউন্ট</h1>
+    <div class="page-head">
+        <a class="icon-btn" href="{{ route('dashboard') }}" aria-label="ড্যাশবোর্ডে ফিরুন"><x-icon name="chevron-left" /></a>
+        <h1>প্রোফাইল সেটিংস</h1>
+    </div>
 
-    <div class="actions">
-        <a class="btn btn-ghost" href="{{ route('orders.index') }}"><x-icon name="box" :size="20" /> আমার অর্ডার</a>
-        <a class="btn btn-ghost" href="{{ route('wishlist') }}"><x-icon name="heart" :size="20" /> পছন্দের তালিকা</a>
+    <div class="user-chip">
+        <span class="avatar">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+        <div>
+            <strong style="font-size:1.1rem">{{ $user->name }}</strong>
+            <span style="display:block">{{ $user->email }}</span>
+        </div>
+    </div>
+
+    <div class="menu-grid">
+        <a class="menu-card" href="{{ route('dashboard') }}"><span class="perk-ic"><x-icon name="user" :size="20" /></span> ড্যাশবোর্ড</a>
+        <a class="menu-card" href="{{ route('addresses.index') }}"><span class="perk-ic"><x-icon name="map" :size="20" /></span> আমার ঠিকানা</a>
+        <a class="menu-card" href="{{ route('orders.index') }}"><span class="perk-ic"><x-icon name="package" :size="20" /></span> আমার অর্ডার</a>
+        <a class="menu-card" href="{{ route('wishlist') }}"><span class="perk-ic"><x-icon name="heart" :size="20" /></span> পছন্দের তালিকা</a>
     </div>
 
     <form method="POST" action="{{ route('profile.update') }}" class="card stack" novalidate>
@@ -24,7 +37,7 @@
             <textarea id="address" name="address" autocomplete="street-address">{{ old('address', $user->address) }}</textarea>
             @error('address')<p class="err">{{ $message }}</p>@enderror
         </div>
-        <button class="btn btn-primary" type="submit">সেভ করুন</button>
+        <button class="btn btn-primary" type="submit"><x-icon name="check" :size="18" /> সেভ করুন</button>
     </form>
 
     <form method="POST" action="{{ route('profile.password') }}" class="card stack" novalidate>
@@ -48,7 +61,7 @@
     </form>
 
     <form method="POST" action="{{ route('logout') }}">@csrf
-        <button class="btn btn-danger btn-block" type="submit">লগআউট</button>
+        <button class="btn btn-danger btn-block" type="submit"><x-icon name="logout" :size="18" /> লগআউট</button>
     </form>
 </div>
 @endsection

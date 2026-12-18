@@ -27,6 +27,17 @@ class User extends Authenticatable
         return $this->belongsToMany(\App\Models\Product::class, 'wishlists')->withTimestamps();
     }
 
+    public function addresses()
+    {
+        return $this->hasMany(\App\Models\Address::class)->latest();
+    }
+
+    /** ডিফল্ট ঠিকানা (চেকআউটে আগে থেকে বাছাই করা থাকে) */
+    public function defaultAddress(): ?\App\Models\Address
+    {
+        return $this->addresses()->where('is_default', true)->first();
+    }
+
     /**
      * Get the attributes that should be cast.
      *

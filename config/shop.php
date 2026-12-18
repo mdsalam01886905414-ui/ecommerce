@@ -2,7 +2,11 @@
 
 return [
     // দোকানের নাম (লোগোতে দেখাবে)
-    'name' => env('SHOP_NAME', 'বাজারঘর'),
+    'name' => env('SHOP_NAME', 'Shopora'),
+
+    // যোগাযোগ
+    'phone' => env('SHOP_PHONE', '09638-000000'),
+    'email' => env('SHOP_EMAIL', 'support@shopora.com.bd'),
 
     // ডেলিভারি চার্জ (টাকা)
     'shipping' => [

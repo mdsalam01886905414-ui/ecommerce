@@ -9,7 +9,8 @@ class WishlistController extends Controller
     public function index()
     {
         return view('wishlist.index', [
-            'products' => auth()->user()->wishlist()->latest('wishlists.id')->get(),
+            'products' => auth()->user()->wishlist()->latest('wishlists.id')
+                ->withAvg('reviews', 'rating')->withCount('reviews')->get(),
         ]);
     }
 

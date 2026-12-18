@@ -11,8 +11,10 @@ class HomeController extends Controller
     {
         return view('home', [
             'categories' => Category::orderBy('id')->get(),
-            'featured'   => Product::where('is_featured', true)->latest('id')->take(8)->get(),
-            'latest'     => Product::latest('id')->take(8)->get(),
+            'featured'   => Product::where('is_featured', true)->latest('id')->take(8)
+                ->withAvg('reviews', 'rating')->withCount('reviews')->get(),
+            'latest'     => Product::latest('id')->take(8)
+                ->withAvg('reviews', 'rating')->withCount('reviews')->get(),
         ]);
     }
 }

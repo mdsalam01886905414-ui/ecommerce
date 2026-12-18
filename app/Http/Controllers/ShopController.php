@@ -15,6 +15,8 @@ class ShopController extends Controller
         $slug = $request->query('category');
 
         $products = Product::query()
+            ->withAvg('reviews', 'rating')
+            ->withCount('reviews')
             ->when($q !== '', fn ($b) => $b->where(fn ($w) => $w
                 ->where('name', 'like', "%{$q}%")
                 ->orWhere('description', 'like', "%{$q}%")))
@@ -36,12 +38,20 @@ class ShopController extends Controller
 
     public function show(Product $product)
     {
-        $product->load('category');
+        $product->load(['category', 'reviews.user']);
+        $product->loadAvg('reviews', 'rating')->loadCount('reviews');
+
+        $myReview = auth()->check()
+            ? $product->reviews->firstWhere('user_id', auth()->id())
+            : null;
 
         return view('shop.show', [
-            'product' => $product,
-            'related' => Product::where('category_id', $product->category_id)
-                ->whereKeyNot($product->id)->latest('id')->take(4)->get(),
+            'product'  => $product,
+            'myReview' => $myReview,
+            'related'  => Product::where('category_id', $product->category_id)
+                ->whereKeyNot($product->id)->latest('id')->take(4)
+                ->withAvg('reviews', 'rating')->withCount('reviews')
+                ->get(),
         ]);
     }
 }

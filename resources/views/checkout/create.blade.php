@@ -6,14 +6,35 @@
     $freeOver = $f['free_over'];
     $zone = old('zone', 'inside');
     $pay = old('payment_method', 'cod');
+    $addrJson = $addresses->map(fn ($a) => [
+        'name' => $a->name, 'phone' => $a->phone, 'zone' => $a->zone, 'address' => $a->address,
+    ])->values()->all();
 @endphp
 <div class="page">
-    <h1 class="page-head">চেকআউট</h1>
+    <div class="page-head"><h1>চেকআউট</h1></div>
+
+    <div class="check-steps" aria-label="চেকআউট ধাপ">
+        <span class="on"><span class="n">১</span> ডেলিভারি তথ্য</span><span class="bar"></span>
+        <span class="on"><span class="n">২</span> পেমেন্ট</span><span class="bar"></span>
+        <span><span class="n">৩</span> নিশ্চিত করুন</span>
+    </div>
+
     <form method="POST" action="{{ route('checkout.store') }}" class="two-col" novalidate>
         @csrf
         <div class="stack">
             <section class="card stack">
                 <h2>ডেলিভারি তথ্য</h2>
+                @if($addresses->isNotEmpty())
+                <div class="field">
+                    <label for="saved-address">সেভ করা ঠিকানা</label>
+                    <select id="saved-address" data-addresses='{{ json_encode($addrJson, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) }}'>
+                        <option value="">— নতুন ঠিকানা লিখুন —</option>
+                        @foreach($addresses as $a)
+                            <option value="{{ $a->id }}" @selected($a->is_default)>{{ $a->label }} — {{ $a->name }}, {{ $a->phone }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                @endif
                 @foreach([['name','নাম','text','name'],['phone','মোবাইল নম্বর','tel','tel']] as [$k,$label,$type,$ac])
                 <div class="field {{ $errors->has($k) ? 'has-err' : '' }}">
                     <label for="{{ $k }}">{{ $label }}</label>
@@ -29,29 +50,29 @@
                 </div>
                 <fieldset class="opts" style="border:0;padding:0;margin:0">
                     <legend class="field"><label>ডেলিভারি এলাকা</label></legend>
-                    <label class="opt"><input type="radio" name="zone" value="inside" data-fee="{{ $f['inside'] }}" @checked($zone === 'inside')><span>ঢাকার ভিতরে <span class="muted">· ৳{{ $f['inside'] }}</span></span></label>
-                    <label class="opt"><input type="radio" name="zone" value="outside" data-fee="{{ $f['outside'] }}" @checked($zone === 'outside')><span>ঢাকার বাইরে <span class="muted">· ৳{{ $f['outside'] }}</span></span></label>
+                    <label class="opt"><input type="radio" name="zone" value="inside" data-fee="{{ $f['inside'] }}" @checked($zone === 'inside')><span><b>ঢাকার ভিতরে</b><span>ডেলিভারি চার্জ ৳{{ $f['inside'] }} · ২–৩ দিন</span></span></label>
+                    <label class="opt"><input type="radio" name="zone" value="outside" data-fee="{{ $f['outside'] }}" @checked($zone === 'outside')><span><b>ঢাকার বাইরে</b><span>ডেলিভারি চার্জ ৳{{ $f['outside'] }} · ৩–৫ দিন</span></span></label>
                     @error('zone')<p class="err">{{ $message }}</p>@enderror
                 </fieldset>
                 <div class="field">
                     <label for="note">অর্ডার নোট (ঐচ্ছিক)</label>
-                    <textarea id="note" name="note" style="min-height:64px">{{ old('note') }}</textarea>
+                    <textarea id="note" name="note" style="min-height:64px" placeholder="ডেলিভারি সংক্রান্ত কোনো নির্দেশনা থাকলে লিখুন">{{ old('note') }}</textarea>
                 </div>
             </section>
 
             <section class="card stack">
-                <h2>পেমেন্ট</h2>
+                <h2>পেমেন্ট পদ্ধতি</h2>
                 <fieldset class="opts" style="border:0;padding:0;margin:0">
                     <legend class="sr">পেমেন্ট পদ্ধতি</legend>
-                    <label class="opt"><input type="radio" name="payment_method" value="cod" @checked($pay === 'cod')><span>ক্যাশ অন ডেলিভারি</span></label>
-                    <label class="opt"><input type="radio" name="payment_method" value="bkash" @checked($pay === 'bkash')><span>bKash</span></label>
-                    <label class="opt"><input type="radio" name="payment_method" value="nagad" @checked($pay === 'nagad')><span>Nagad</span></label>
+                    <label class="opt"><input type="radio" name="payment_method" value="cod" @checked($pay === 'cod')><span><b>ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা পরিশোধ করুন</span></span></label>
+                    <label class="opt"><input type="radio" name="payment_method" value="bkash" @checked($pay === 'bkash')><span><b>bKash</b><span>Send Money করে TrxID দিন</span></span></label>
+                    <label class="opt"><input type="radio" name="payment_method" value="nagad" @checked($pay === 'nagad')><span><b>Nagad</b><span>Send Money করে TrxID দিন</span></span></label>
                 </fieldset>
                 <div id="pay-box" class="stack" hidden>
                     <p class="pay-note" id="pay-note"></p>
                     <div class="field {{ $errors->has('payment_txn') ? 'has-err' : '' }}">
-                        <label for="payment_txn">ট্রান্সাকশন আইডি</label>
-                        <input id="payment_txn" name="payment_txn" type="text" autocomplete="off" value="{{ old('payment_txn') }}">
+                        <label for="payment_txn">ট্রান্সাকশন আইডি (TrxID)</label>
+                        <input id="payment_txn" name="payment_txn" type="text" autocomplete="off" placeholder="যেমন: 9H7K2M4P8Q" value="{{ old('payment_txn') }}">
                         @error('payment_txn')<p class="err">{{ $message }}</p>@enderror
                     </div>
                 </div>
@@ -68,7 +89,8 @@
                 <div><span>ডেলিভারি চার্জ</span><span id="ship">—</span></div>
                 <div class="total"><span>মোট</span><span id="total">—</span></div>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">অর্ডার নিশ্চিত করুন</button>
+            <button class="btn btn-primary btn-block btn-lg" type="submit"><x-icon name="check" :size="19" /> অর্ডার নিশ্চিত করুন</button>
+            <p class="muted" style="font-size:.82rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px"><x-icon name="shield" :size="15" /> অর্ডার করলে আমাদের শর্তাবলীতে সম্মত হচ্ছেন</p>
         </aside>
     </form>
 </div>
@@ -98,6 +120,23 @@
     }
     document.querySelectorAll('input[name=zone]').forEach(function (e) { e.addEventListener('change', money); });
     document.querySelectorAll('input[name=payment_method]').forEach(function (e) { e.addEventListener('change', pay); });
+
+    // সেভ করা ঠিকানা বাছাই করলে ফর্ম পূরণ
+    var saved = document.getElementById('saved-address');
+    if (saved) {
+        saved.addEventListener('change', function () {
+            if (!saved.value) return;
+            var list = JSON.parse(saved.dataset.addresses);
+            var a = list[saved.value];
+            if (!a) return;
+            document.getElementById('name').value = a.name;
+            document.getElementById('phone').value = a.phone;
+            document.getElementById('address').value = a.address;
+            document.querySelectorAll('input[name=zone]').forEach(function (r) { r.checked = r.value === a.zone; });
+            money();
+        });
+        if (saved.value) saved.dispatchEvent(new Event('change'));
+    }
     money(); pay();
 })();
 </script>
