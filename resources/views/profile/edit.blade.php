@@ -1,0 +1,54 @@
+@extends('layouts.app')
+@section('title', 'আমার একাউন্ট – '.config('shop.name'))
+@section('content')
+<div class="page stack">
+    <h1 class="page-head">আমার একাউন্ট</h1>
+
+    <div class="actions">
+        <a class="btn btn-ghost" href="{{ route('orders.index') }}"><x-icon name="box" :size="20" /> আমার অর্ডার</a>
+        <a class="btn btn-ghost" href="{{ route('wishlist') }}"><x-icon name="heart" :size="20" /> পছন্দের তালিকা</a>
+    </div>
+
+    <form method="POST" action="{{ route('profile.update') }}" class="card stack" novalidate>
+        @csrf @method('PUT')
+        <h2>ব্যক্তিগত তথ্য</h2>
+        @foreach([['name','নাম','text','name'],['email','ইমেইল','email','email'],['phone','মোবাইল নম্বর','tel','tel']] as [$k,$label,$type,$ac])
+        <div class="field {{ $errors->has($k) ? 'has-err' : '' }}">
+            <label for="{{ $k }}">{{ $label }}</label>
+            <input id="{{ $k }}" name="{{ $k }}" type="{{ $type }}" autocomplete="{{ $ac }}" value="{{ old($k, $user->{$k}) }}" @if($k==='phone') inputmode="numeric" @endif>
+            @error($k)<p class="err">{{ $message }}</p>@enderror
+        </div>
+        @endforeach
+        <div class="field">
+            <label for="address">ডেলিভারি ঠিকানা</label>
+            <textarea id="address" name="address" autocomplete="street-address">{{ old('address', $user->address) }}</textarea>
+            @error('address')<p class="err">{{ $message }}</p>@enderror
+        </div>
+        <button class="btn btn-primary" type="submit">সেভ করুন</button>
+    </form>
+
+    <form method="POST" action="{{ route('profile.password') }}" class="card stack" novalidate>
+        @csrf @method('PUT')
+        <h2>পাসওয়ার্ড বদলান</h2>
+        <div class="field {{ $errors->has('current_password') ? 'has-err' : '' }}">
+            <label for="current_password">বর্তমান পাসওয়ার্ড</label>
+            <input id="current_password" name="current_password" type="password" autocomplete="current-password">
+            @error('current_password')<p class="err">{{ $message }}</p>@enderror
+        </div>
+        <div class="field {{ $errors->has('password') ? 'has-err' : '' }}">
+            <label for="password">নতুন পাসওয়ার্ড</label>
+            <input id="password" name="password" type="password" autocomplete="new-password">
+            @error('password')<p class="err">{{ $message }}</p>@enderror
+        </div>
+        <div class="field">
+            <label for="password_confirmation">নতুন পাসওয়ার্ড আবার লিখুন</label>
+            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+        </div>
+        <button class="btn btn-primary" type="submit">পাসওয়ার্ড বদলান</button>
+    </form>
+
+    <form method="POST" action="{{ route('logout') }}">@csrf
+        <button class="btn btn-danger btn-block" type="submit">লগআউট</button>
+    </form>
+</div>
+@endsection
