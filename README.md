@@ -11,7 +11,7 @@
 - **Product page** — breadcrumbs, discount badge, stock indicator, quantity stepper, sticky buy bar (mobile), trust badges
 - **Cart** — quantity controls, free-shipping progress bar, order summary
 - **Checkout** — delivery zone selection, COD / bKash / Nagad with TrxID, live total calculation
-- **Account** — register/login, profile, password change, wishlist, order history with status timeline
+- **Account** — register/login, dashboard with order stats, address book, printable invoice, reorder, product reviews & ratings, profile & password management
 - **Design** — indigo–violet gradient theme, Hind Siliguri + Plus Jakarta Sans, bottom tab bar on mobile, drawer menu, toast notifications, fully responsive
 
 ## Quick Start

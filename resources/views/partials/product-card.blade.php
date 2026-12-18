@@ -12,7 +12,14 @@
         <h3>{{ $product->name }}</h3>
         <div class="price">৳{{ number_format($product->price) }}@if($product->old_price)<s>৳{{ number_format($product->old_price) }}</s>@endif</div>
         <div class="pmeta">
-            <span class="rate"><x-icon name="star" :size="13" /> ৪.৫</span>
+            <span class="rate">
+                <x-icon name="star" :size="13" />
+                @if(($product->reviews_count ?? 0) > 0)
+                    {{ rtrim(rtrim(number_format($product->avg_rating, 1), '0'), '.') }}
+                @else
+                    নতুন
+                @endif
+            </span>
             <span>{{ $product->inStock() ? 'স্টকে আছে' : 'স্টক শেষ' }}</span>
         </div>
     </a>

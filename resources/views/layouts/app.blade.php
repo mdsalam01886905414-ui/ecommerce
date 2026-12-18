@@ -24,7 +24,7 @@
 {{-- প্রোমো বার --}}
 <div class="promo-bar">
     <div class="wrap">
-        <span><strong>ফ্রি ডেলিভারি</strong> ৳{{ number_format($freeOver) }}+ অর্ডারে <span class="dot">•</span> ক্যাশ অন ডেলিভারি সারা দেশে</span>
+        <span><strong>ফ্রি ডেলিভারি</strong> ৳{{ number_format($freeOver) }}+ অর্ডারে <span class="dot" aria-hidden="true"></span> ক্যাশ অন ডেলিভারি সারা দেশে</span>
     </div>
 </div>
 
@@ -48,7 +48,7 @@
             <a href="{{ route('shop') }}" class="{{ request()->routeIs('shop', 'product.show') ? 'on' : '' }}">শপ</a>
             @auth
                 <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'on' : '' }}">আমার অর্ডার</a>
-                <a href="{{ route('profile') }}" class="{{ request()->routeIs('profile') ? 'on' : '' }}">একাউন্ট</a>
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard', 'profile', 'addresses.*') ? 'on' : '' }}">একাউন্ট</a>
             @else
                 <a href="{{ route('login') }}" class="{{ request()->routeIs('login', 'register') ? 'on' : '' }}">লগইন</a>
             @endauth
@@ -85,8 +85,10 @@
         <a href="{{ route('wishlist') }}" class="{{ request()->routeIs('wishlist') ? 'on' : '' }}"><x-icon name="heart" :size="20" /> পছন্দের তালিকা</a>
         <a href="{{ route('cart') }}" class="{{ request()->routeIs('cart', 'checkout') ? 'on' : '' }}"><x-icon name="bag" :size="20" /> কার্ট</a>
         @auth
+            <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'on' : '' }}"><x-icon name="user" :size="20" /> ড্যাশবোর্ড</a>
             <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'on' : '' }}"><x-icon name="package" :size="20" /> আমার অর্ডার</a>
-            <a href="{{ route('profile') }}" class="{{ request()->routeIs('profile') ? 'on' : '' }}"><x-icon name="user" :size="20" /> আমার একাউন্ট</a>
+            <a href="{{ route('addresses.index') }}" class="{{ request()->routeIs('addresses.*') ? 'on' : '' }}"><x-icon name="map" :size="20" /> ঠিকানা</a>
+            <a href="{{ route('profile') }}" class="{{ request()->routeIs('profile') ? 'on' : '' }}"><x-icon name="settings" :size="20" /> সেটিংস</a>
         @else
             <a href="{{ route('login') }}" class="{{ request()->routeIs('login', 'register') ? 'on' : '' }}"><x-icon name="user" :size="20" /> লগইন / রেজিস্টার</a>
         @endauth
@@ -180,7 +182,7 @@
         <x-icon name="bag" :size="22" />কার্ট
         @if($cartCount)<span class="badge">{{ $cartCount }}</span>@endif
     </a>
-    <a href="{{ auth()->check() ? route('profile') : route('login') }}" class="{{ request()->routeIs('profile', 'login', 'register', 'orders.*') ? 'on' : '' }}"><x-icon name="user" :size="22" />একাউন্ট</a>
+    <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="{{ request()->routeIs('dashboard', 'profile', 'addresses.*', 'login', 'register', 'orders.*') ? 'on' : '' }}"><x-icon name="user" :size="22" />একাউন্ট</a>
 </nav>
 
 <script>

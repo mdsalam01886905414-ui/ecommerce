@@ -47,6 +47,13 @@
         </dl>
     </section>
 
+    <div class="actions no-print">
+        <a class="btn btn-ghost btn-lg" href="{{ route('orders.invoice', $order) }}"><x-icon name="printer" :size="18" /> ইনভয়েস</a>
+        <form method="POST" action="{{ route('orders.reorder', $order) }}">@csrf
+            <button class="btn btn-primary btn-lg" type="submit"><x-icon name="repeat" :size="18" /> আবার অর্ডার করুন</button>
+        </form>
+    </div>
+
     @if($order->canCancel())
     <form method="POST" action="{{ route('orders.cancel', $order) }}" onsubmit="return confirm('অর্ডারটি বাতিল করবেন?')">
         @csrf
@@ -54,4 +61,5 @@
     </form>
     @endif
 </div>
+<div style="height:24px"></div>
 @endsection

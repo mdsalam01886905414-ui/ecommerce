@@ -21,6 +21,7 @@ class CheckoutController extends Controller
             'items'    => $items,
             'subtotal' => (int) $items->sum('total'),
             'user'     => auth()->user(),
+            'addresses'=> auth()->user()->addresses,
         ]);
     }
 

@@ -6,6 +6,9 @@
     $freeOver = $f['free_over'];
     $zone = old('zone', 'inside');
     $pay = old('payment_method', 'cod');
+    $addrJson = $addresses->map(fn ($a) => [
+        'name' => $a->name, 'phone' => $a->phone, 'zone' => $a->zone, 'address' => $a->address,
+    ])->values()->all();
 @endphp
 <div class="page">
     <div class="page-head"><h1>চেকআউট</h1></div>
@@ -21,6 +24,17 @@
         <div class="stack">
             <section class="card stack">
                 <h2>ডেলিভারি তথ্য</h2>
+                @if($addresses->isNotEmpty())
+                <div class="field">
+                    <label for="saved-address">সেভ করা ঠিকানা</label>
+                    <select id="saved-address" data-addresses='{{ json_encode($addrJson, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP) }}'>
+                        <option value="">— নতুন ঠিকানা লিখুন —</option>
+                        @foreach($addresses as $a)
+                            <option value="{{ $a->id }}" @selected($a->is_default)>{{ $a->label }} — {{ $a->name }}, {{ $a->phone }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                @endif
                 @foreach([['name','নাম','text','name'],['phone','মোবাইল নম্বর','tel','tel']] as [$k,$label,$type,$ac])
                 <div class="field {{ $errors->has($k) ? 'has-err' : '' }}">
                     <label for="{{ $k }}">{{ $label }}</label>
@@ -106,6 +120,23 @@
     }
     document.querySelectorAll('input[name=zone]').forEach(function (e) { e.addEventListener('change', money); });
     document.querySelectorAll('input[name=payment_method]').forEach(function (e) { e.addEventListener('change', pay); });
+
+    // সেভ করা ঠিকানা বাছাই করলে ফর্ম পূরণ
+    var saved = document.getElementById('saved-address');
+    if (saved) {
+        saved.addEventListener('change', function () {
+            if (!saved.value) return;
+            var list = JSON.parse(saved.dataset.addresses);
+            var a = list[saved.value];
+            if (!a) return;
+            document.getElementById('name').value = a.name;
+            document.getElementById('phone').value = a.phone;
+            document.getElementById('address').value = a.address;
+            document.querySelectorAll('input[name=zone]').forEach(function (r) { r.checked = r.value === a.zone; });
+            money();
+        });
+        if (saved.value) saved.dispatchEvent(new Event('change'));
+    }
     money(); pay();
 })();
 </script>

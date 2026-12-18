@@ -16,8 +16,11 @@
                 <a class="muted" style="font-size:.88rem;font-weight:600" href="{{ route('shop', ['category' => $product->category->slug]) }}">{{ $product->category->name }}</a>
                 <h1 style="margin-top:4px">{{ $product->name }}</h1>
                 <div class="pmeta" style="padding:8px 0 0">
-                    <span class="rate"><x-icon name="star" :size="14" /> ৪.৫ (রেটিং)</span>
-                    <span>·</span>
+                    <span class="rate">
+                        <x-icon name="star" :size="14" />
+                        {{ $product->avg_rating !== null ? rtrim(rtrim(number_format($product->avg_rating, 1), '0'), '.') : '—' }}
+                        ({{ bn($product->reviews_count) }} রেটিং)
+                    </span>
                     <span>SKU: {{ strtoupper($product->slug) }}</span>
                 </div>
             </div>
@@ -64,6 +67,8 @@
     <div class="sec-head"><h2>আরও দেখুন</h2><a href="{{ route('shop', ['category' => $product->category->slug]) }}">সব দেখুন <x-icon name="arrow-right" :size="16" /></a></div>
     <div class="grid-products">@foreach($related as $product)@include('partials.product-card')@endforeach</div>
     @endif
+
+    @include('partials.reviews')
 </div>
 
 {{-- মোবাইল স্টিকি বাই বার --}}

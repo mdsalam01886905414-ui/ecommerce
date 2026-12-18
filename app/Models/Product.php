@@ -44,6 +44,24 @@ class Product extends Model
             : asset('storage/'.$this->image);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(\App\Models\Review::class)->latest();
+    }
+
+    /** গড় রেটিং — রিভিউ না থাকলে null (ভিউতে "নতুন" দেখাবে) */
+    public function avgRating(): ?float
+    {
+        $avg = $this->reviews()->avg('rating');
+
+        return $avg === null ? null : round((float) $avg, 1);
+    }
+
+    public function ratingCount(): int
+    {
+        return $this->reviews()->count();
+    }
+
     /** লগইন ইউজারের উইশলিস্টের product id গুলো (প্রতি রিকোয়েস্টে একবার কোয়েরি) */
     public static function wishedIds(): array
     {
